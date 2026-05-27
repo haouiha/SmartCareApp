@@ -28,7 +28,10 @@ A React Native app for managing care requests. Built with Redux Toolkit, React N
 
 - Node >= 22.11.0
 - Yarn
-- Android Studio with an emulator configured ([setup guide](https://reactnative.dev/docs/set-up-your-environment))
+- **Android:** Android Studio with an emulator configured
+- **iOS:** macOS with Xcode 15+ and CocoaPods installed
+
+Full environment setup guide: [reactnative.dev/docs/set-up-your-environment](https://reactnative.dev/docs/set-up-your-environment)
 
 ## Getting Started
 
@@ -38,21 +41,32 @@ A React Native app for managing care requests. Built with Redux Toolkit, React N
 yarn install
 ```
 
-### 2. Start Metro
+### 2. iOS only — install CocoaPods
+
+```sh
+bundle install
+bundle exec pod install --project-directory=ios
+```
+
+### 3. Start Metro
 
 ```sh
 yarn start
 ```
 
-### 3. Run on Android emulator
+### 4. Run on device / simulator
 
-Open a new terminal and run:
+#### Android
 
 ```sh
 yarn android
 ```
 
-The app will build and launch in your Android emulator automatically.
+#### iOS
+
+```sh
+yarn ios
+```
 
 ## Other Commands
 
@@ -64,5 +78,9 @@ yarn format        # auto-format source files
 
 ## Troubleshooting
 
-- If the build fails with a Gradle error, make sure your emulator is running before executing `yarn android`.
-- Press `R` twice in the emulator to reload, or `Ctrl + M` to open the Dev Menu.
+- **Android:** ensure the emulator is running before `yarn android`.
+  If Gradle fails, try `cd android && ./gradlew clean`.
+- **iOS:** if the build fails after updating dependencies,
+  re-run `bundle exec pod install --project-directory=ios`.
+- Press `R` twice (Android) or `R` in the simulator (iOS) to reload.
+  `Ctrl + M` / `Cmd + M` opens the Dev Menu.
